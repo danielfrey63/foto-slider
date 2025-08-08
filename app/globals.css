@@ -1,0 +1,240 @@
+:root {
+  --bg: #0f1115;
+  --panel: #161922;
+  --text: #e6e6e6;
+  --muted: #9aa0a6;
+  --accent: #4f46e5;
+  --accent-2: #22d3ee;
+  /* CTA variables (customize as needed) */
+  --cta-bg: rgba(255, 255, 255, 0.05);
+  --cta-border: rgba(255, 255, 255, 0.2);
+  --cta-bg-hover: rgba(255, 255, 255, 0.1);
+  --cta-border-hover: rgba(255, 255, 255, 0.3);
+  --cta-shadow-focus: 0 0 0 3px rgba(79, 70, 229, 0.35);
+  --cta-icon-size: 28px; /* controls fullscreen icon size */
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  color: var(--text);
+  background: linear-gradient(180deg, #0f1115 0%, #0b0d12 100%);
+}
+
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.title {
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.2; /* tighter for vertical centering */
+}
+
+.panel {
+  background: linear-gradient(180deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 100%);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+}
+
+/* Header inside a panel: vertically centers title and CTA */
+.panelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 48px; /* ensure vertical space */
+  padding: 8px 16px; /* horizontal padding like panel */
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.dropzone {
+  display: grid;
+  place-items: center;
+  min-height: 180px;
+  padding: 16px;
+  text-align: center;
+  border: 2px dashed rgba(255,255,255,0.18);
+  color: var(--muted);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.dropzone.dragover {
+  border-color: var(--accent-2);
+  background: rgba(34, 211, 238, 0.08);
+}
+
+.dropzone input[type="file"] {
+  display: none;
+}
+
+.button {
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Compact icon-only button for fullscreen toggle */
+.iconButton {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  background: var(--cta-bg);
+  color: inherit;
+  border: 2px solid var(--cta-border);
+  border-radius: 10px; /* rounded rectangle */
+  padding: 0;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.05s ease;
+}
+
+.iconButton img {
+  width: var(--cta-icon-size);
+  height: var(--cta-icon-size);
+  display: block;
+  pointer-events: none; /* keeps clicks on the button */
+}
+
+.iconButton:hover {
+  background: var(--cta-bg-hover);
+  border-color: var(--cta-border-hover);
+}
+
+.iconButton:focus {
+  outline: none;
+}
+
+.iconButton:focus-visible {
+  background: var(--cta-bg-hover);
+  border-color: var(--cta-border-hover);
+  box-shadow: var(--cta-shadow-focus);
+}
+
+.comparison {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #0b0d12;
+  overflow: hidden;
+}
+
+.comparison:fullscreen {
+  width: 100vw;
+  height: 100vh;
+  aspect-ratio: auto;
+  background: #000;
+}
+
+.comparison img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+}
+
+.topImageMask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  overflow: hidden;
+  will-change: width;
+}
+
+.handle {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 2px;
+  background: white;
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.3);
+  z-index: 2;
+}
+
+.handleGrip {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #ffffff, #e5e7eb);
+  color: #111827;
+  border: 1px solid rgba(0,0,0,0.1);
+  z-index: 3;
+}
+
+.handleGrip::before,
+.handleGrip::after {
+  content: "";
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-top: 2px solid #111827;
+  border-right: 2px solid #111827;
+  position: absolute;
+}
+
+.handleGrip::before {
+  transform: translateX(-6px) rotate(-135deg);
+  left: 10px;
+}
+
+.handleGrip::after {
+  transform: translateX(6px) rotate(45deg);
+  right: 10px;
+}
+
+.sliderHitArea {
+  position: absolute;
+  inset: 0;
+  cursor: ew-resize;
+}
+
+.hint {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-top: 12px;
+}
